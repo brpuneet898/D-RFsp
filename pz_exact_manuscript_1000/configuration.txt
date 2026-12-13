@@ -1,0 +1,10 @@
+study=final; n=1000; B=1000; requested_m=400,600; r0=1,1.25,1.5,2,3,5; noise_sd=0.25,0.5,1; phi0=30
+coefficient c = 2.191806548579 (Q_R + c*||z||); no screening
+Training = all except upper-right quadrant; nested spatially balanced subsets.
+Simulation fixed domain [0,1]^2; covariance exp(-d/.25); spatial variance=1.
+Optimization: six starts, L-BFGS-B, circular r<=10 via objective barrier.
+Prediction: RF RF-XY RFsp PZ-D-RFsp; oracle=TRUE; trees=200; anchors=25
+RF mtry_mode=fixed2; min.node.size=5; anchors from first training locations.
+Pilot anchors=25,50,100; pilot mtry modes=fixed2,sqrt; pilot uses largest requested m only.
+Exact manuscript v3: only converged feasible candidates; last record wins; failed fits/predictions retried.
+Seed=20260909; Python version=3.13.7
